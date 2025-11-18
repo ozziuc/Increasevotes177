@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لوحة التحكم - التحكم في التصويت</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; margin-top: 20px; }
+input { padding: 10px; width: 80%; margin: 8px; font-size: 16px; }
+button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
+</style>
+</head>
+<body><h2>لوحة تحكم زيادة الأصوات</h2>
+<p>هذه الصفحة متصلة بصفحة التصويت الأصلية عبر LocalStorage.</p><input id="name" placeholder="اسم المشارك" />
+<input id="count" type="number" placeholder="عدد الأصوات" />
+<button onclick="addVotes()">إضافة أصوات</button><p id="status" style="margin-top:20px;font-size:18px;color:green"></p><script>
+function addVotes() {
+    let name = document.getElementById("name").value.trim();
+    let count = parseInt(document.getElementById("count").value);
+
+    let participants = JSON.parse(localStorage.getItem("participants")) || [];
+    let votes = JSON.parse(localStorage.getItem("votes")) || {};
+
+    if (!participants.includes(name)) {
+        document.getElementById("status").innerHTML = "❌ الاسم غير موجود";
+        return;
+    }
+
+    if (!count || count <= 0) {
+        document.getElementById("status").innerHTML = "❌ عدد الأصوات غير صالح";
+        return;
+    }
+
+    votes[name] += count;
+    localStorage.setItem("votes", JSON.stringify(votes));
+
+    document.getElementById("status").innerHTML = "✔ تم إضافة الأصوات بنجاح";
+}
+</script></body>
+</html>
